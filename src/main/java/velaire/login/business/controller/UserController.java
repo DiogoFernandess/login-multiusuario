@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 import velaire.login.business.UserService;
 import velaire.login.business.dto.AddressDto;
@@ -49,9 +50,15 @@ public class UserController {
         public String login (@RequestBody UserDto userDto){
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(userDto.getEmail(),
-                            userDto.getPassword())
+                            userDto.getPassword()
+                    )
             );
-            return "Bearer " + jwtUtil.generateToken(authentication.getName());
+                String role = authentication.getAuthorities().stream()
+                        .findFirst() // Pega a primeira role que encontrar
+                        .map(GrantedAuthority::getAuthority) // Converte para String
+                        .orElse("ROLE_USER");
+
+            return "Bearer " + jwtUtil.generateToken(authentication.getName(), role);
         }
 
         @GetMapping
