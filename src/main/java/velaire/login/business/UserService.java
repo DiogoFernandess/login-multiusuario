@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import velaire.login.business.converter.UserConverter;
 import velaire.login.business.dto.AddressDto;
 import velaire.login.business.dto.PhoneDto;
+import velaire.login.business.dto.Role;
 import velaire.login.business.dto.UserDto;
 import velaire.login.infrastructure.entity.Address;
 import velaire.login.infrastructure.entity.Phone;
@@ -33,6 +34,7 @@ public class UserService {
     public UserDto saveUser(UserDto dto){
         emailExist(dto.getEmail());
         dto.setPassword(passwordEncoder.encode(dto.getPassword()));
+        dto.setRole(Role.USER);
         User user = userConverter.toUser(dto);
         return userConverter.toUserDto(userRepository.save(user));
     }

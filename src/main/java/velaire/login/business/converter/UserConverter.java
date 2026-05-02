@@ -17,6 +17,7 @@ public class UserConverter {
                 .name(userDto.getName())
                 .email(userDto.getEmail())
                 .password(userDto.getPassword())
+                .role(userDto.getRole())
                 .address(userDto.getAddress() !=null ?
                         toAddressList(userDto.getAddress()) : null)
                 .phones(userDto.getPhones() !=null ?
@@ -57,6 +58,7 @@ public class UserConverter {
                 .name(user.getName())
                 .email(user.getEmail())
                 .password(user.getPassword())
+                .role(user.getRole())
                 .address(user.getAddress() != null ?
                         toAddressDtoList(user.getAddress()) : null)
                 .phones(user.getPhones() !=null ?

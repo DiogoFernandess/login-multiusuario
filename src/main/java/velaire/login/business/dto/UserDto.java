@@ -11,6 +11,7 @@ import java.util.List;
 @Builder
 public class UserDto {
     private String name;
+    private Role role;
     private String email;
     private String password;
     private List<AddressDto> address;

@@ -48,7 +48,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/user").permitAll() // Permite acesso ao endpoint POST /usuario sem autenticação
                         .requestMatchers(HttpMethod.GET, "/address/**").permitAll()
                         .requestMatchers("/user/**").authenticated() // Requer autenticação para qualquer endpoint que comece com /usuario/
-                        .anyRequest().authenticated() // Requer autenticação para todas as outras requisições
+                        .requestMatchers("/admin/**").hasRole("ADMIN") // Bloqueia tudo que começa com /admin
+                        .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN") // Ambos acessam
+                        .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS) // Configura a política de sessão como stateless (sem sessão)
